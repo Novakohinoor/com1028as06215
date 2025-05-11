@@ -1,9 +1,14 @@
 package com.flickfinder.controller;
 
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 import com.flickfinder.dao.MovieDAO;
+import com.flickfinder.dao.PersonDAO;
 import com.flickfinder.model.Movie;
+import com.flickfinder.model.MovieRating;
+import com.flickfinder.model.Person;
 
 import io.javalin.http.Context;
 
@@ -31,12 +36,17 @@ public class MovieController {
 	 */
 
 	private final MovieDAO movieDAO;
+	private  PersonDAO personDAO;
+	
 
 	/**
 	 * Constructs a MovieController object and initializes the movieDAO.
 	 */
 	public MovieController(MovieDAO movieDAO) {
 		this.movieDAO = movieDAO;
+	}
+	public void SetPersonDao (PersonDAO personDAO) {
+	 this.personDAO = personDAO;
 	}
 
 	/**
@@ -45,8 +55,18 @@ public class MovieController {
 	 * @param ctx the Javalin context
 	 */
 	public void getAllMovies(Context ctx) {
+		List<Movie> movie = new ArrayList<>();
 		try {
-			ctx.json(movieDAO.getAllMovies());
+			String limit = ctx.queryParam("limit");
+		  
+		    if (limit != null) {
+		    	int intlimit = Integer.parseInt(limit);
+		    movie = movieDAO.getAllMoviesbyLimit(intlimit);
+		    }
+			else {
+				movie = movieDAO.getAllMovies();
+			}
+		    ctx.json(movie);
 		} catch (SQLException e) {
 			ctx.status(500);
 			ctx.result("Database error");
@@ -76,5 +96,64 @@ public class MovieController {
 			e.printStackTrace();
 		}
 	}
-
+   
+	public void getPeopleByMovieId(Context ctx) {
+		int id = Integer.parseInt(ctx.pathParam("id"));
+		//PersonDAO personDAO = new PersonDAO();
+		try {
+			List <Person> person = personDAO.getPeopleByMovieId(id);
+			if (person == null) {
+				ctx.status(404);
+				ctx.result("stars not found");
+				return;
+			}
+			ctx.json(person);
+		} catch (SQLException e) {
+			ctx.status(500);
+			ctx.result("Database error");
+			e.printStackTrace();
+		}
+	}
+	
+	public void getRatingsByYear(Context ctx) {
+		List<MovieRating> movies = new ArrayList<>();
+		int year = Integer.parseInt(ctx.pathParam("year"));
+		String limit = ctx.queryParam("limit");
+		String vote = ctx.queryParam("votes");
+		try {
+			if(limit != null) {
+				int intlimit = Integer.parseInt(limit);
+			 movies = movieDAO.getMoviesRatingsByYearLimit(year,intlimit,false);
+			if (movies == null) {
+				ctx.status(404);
+				ctx.result("Movie not found");
+				return;
+			}
+			}
+			else {
+				if (vote != null) {
+				movies = movieDAO.getMoviesRatingsByYear(year,true);
+				if (movies == null) {
+					ctx.status(404);
+					ctx.result("Movie not found");
+					return;
+				}
+				}else {
+					movies = movieDAO.getMoviesRatingsByYear(year,false);
+					if (movies == null) {
+						ctx.status(404);
+						ctx.result("Movie not found");
+						return;
+				}
+			}
+				}
+			ctx.json(movies);
+		
+		}catch (SQLException e) {
+			ctx.status(500);
+			ctx.result("Database error");
+			e.printStackTrace();
+		}
+	}
+	
 }

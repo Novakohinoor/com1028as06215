@@ -11,6 +11,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import com.flickfinder.model.Movie;
+import com.flickfinder.model.MovieRating;
 import com.flickfinder.util.Database;
 import com.flickfinder.util.Seeder;
 
@@ -98,7 +99,74 @@ class MovieDAOTest {
 		}
 
 	}
-
+    
+	@Test
+	void TestGetMoviesByLimit() {
+		try {
+			List<Movie> movies = movieDAO.getAllMoviesbyLimit(3);
+			assertEquals(3, movies.size());
+		} catch (SQLException e) {
+			fail("SQLException thrown");
+			e.printStackTrace();
+		}
+	}
+	
+	@Test
+	void TestGetMoviesByPersonStarring() {
+		try {
+			List<Movie> movies = movieDAO.getMoviesStarringPerson(4);
+			assertEquals(2, movies.size());
+		} catch (SQLException e) {
+			fail("SQLException thrown");
+			e.printStackTrace();
+		}
+	}
+	
+	@Test
+	void TestGetMoviesRatingsByYear() {
+		try {
+			List<MovieRating> movies = movieDAO.getMoviesRatingsByYear(2008, false);
+			assertEquals(1, movies.size());
+		}
+		catch(SQLException e) {
+			fail("SQLException thrown");
+			e.printStackTrace();
+		}
+		
+	}
+	@Test
+	void TestGetMoviesByInvalidLimit() {
+		try {
+			List<Movie> movies = movieDAO.getAllMoviesbyLimit(-5);
+			assertEquals(0, movies.size());
+		} catch (SQLException e) {
+			fail("SQLException thrown");
+			e.printStackTrace();
+		}
+	}
+	@Test
+	void TestGetMoviesByInvlaidPersonStarring() {
+		try {
+			List<Movie> movies = movieDAO.getMoviesStarringPerson(-6); //wrong id
+			assertEquals(0, movies.size());
+		} catch (SQLException e) {
+			fail("SQLException thrown");
+			e.printStackTrace();
+		}
+	}
+	@Test
+	void TestGetMoviesRatingsByInvlaidYear() {
+		try {
+			List<MovieRating> movies = movieDAO.getMoviesRatingsByYear(-5000, true);
+			assertEquals(0, movies.size());
+		}
+		catch(SQLException e) {
+			fail("SQLException thrown");
+			e.printStackTrace();
+		}
+		
+	}
+	
 	@AfterEach
 	void tearDown() {
 		seeder.closeConnection();

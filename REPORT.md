@@ -9,29 +9,34 @@
 
 # Assignment 1 - Report
 
-**Student Name: [Your Name]**
+**Student Name: [Adit Sharma]**
 
-**Student ID: [Your ID]**
+**Student ID: [6880167]**
 
 ## 1.1 Proto Personas
 
 ### Persona 1
 
- **[add persona title ]**
+ **[Kelly Dixon, a student]**
 
-[add persona description ]
+[Kelly Dixon, age 20, is a student in the University of Reading. She was born and raised in Reading. Her father owns a business in textiles and her mother is a doctor. Kelly has got GCSE and A-Level qualifications currently and is pursuing a degree in media and communications.
+
+Kelly is a avid movie watcher and has completed many films, she wants to keep track of the movies she has watched and also wants to find similar other movies as she has trouble searching for it. She is particularly interested in the flick finder app where you can sort movies based on directors and ratings.
+]
 
 ### Persona 2
 
-** [add persona title ]**
+** [Benjamin Jones, a consultant]**
 
-[add persona description]
+[Benjamin Jones, age 32, is a consultant that works in the accounting firm Deloitte in London. He was born and raised in London, his father is a retired accountant manager his mother is a primary school teacher. He has got a degree in Accounting and Finance from the University of Southampton.
+
+Benjamin's job requires him to frequently travel, attend meeting and has a busy schedule, because of this he doesn't want to waste time on searching movies. He is looking forward to flick finder application where he could search for movie by his favourite actor]
 
 ## 1.2 Scenario
 
-** [add scenario title ]**
+** [Movie watchlist]**
 
-[add scenario description ]
+  [Benjamin works at an accounting firm. He has had a busy day, having travelled to London to attend client meetings. He returns to his flat late in the evening and, with limited time, creates an account on the flick finder app and start searching for horror films by filtering them based on similar actors and ratings. He also wants to find the newest version of the film based on directors, so he can make a list of what movies he can watch over the weekend.]
 
 ## 1.3 User Stories
 

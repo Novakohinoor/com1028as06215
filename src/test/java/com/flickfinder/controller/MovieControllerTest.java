@@ -10,6 +10,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import com.flickfinder.dao.MovieDAO;
+import com.flickfinder.dao.PersonDAO;
 
 import io.javalin.http.Context;
 
@@ -29,6 +30,7 @@ class MovieControllerTest {
 	 * The movie data access object.
 	 */
 	private MovieDAO movieDAO;
+	private PersonDAO personDAO;
 
 	/**
 	 * The movie controller.
@@ -42,9 +44,11 @@ class MovieControllerTest {
 		movieDAO = mock(MovieDAO.class);
 		// We create a mock of the Context class.
 		ctx = mock(Context.class);
-
+		personDAO = mock(PersonDAO.class);
+         
 		// We create an instance of the MovieController class and pass the mock object
 		movieController = new MovieController(movieDAO);
+		movieController.SetPersonDao(personDAO);
 	}
 
 	/**
@@ -120,5 +124,85 @@ class MovieControllerTest {
 		movieController.getMovieById(ctx);
 		verify(ctx).status(404);
 	}
-
+	
+	@Test
+	void testGetPeoplebyMovieId() {
+		when(ctx.pathParam("id")).thenReturn("2");
+		movieController.getPeopleByMovieId(ctx);
+		try {
+			verify(personDAO).getPeopleByMovieId(2);
+		} catch (SQLException e) {
+			//TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+	}
+	@Test
+	void testGetMovieRatingsByYear() {
+		when(ctx.pathParam("year")).thenReturn("1994");
+		movieController.getRatingsByYear(ctx);
+		try {
+			verify(movieDAO).getMoviesRatingsByYear(1994,false);
+		} catch (SQLException e) {
+			//TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+	}
+	@Test
+	void testGetMovieRatingsByYearLimit() {
+		when(ctx.pathParam("year")).thenReturn("1994");
+		when(ctx.queryParam("limit")).thenReturn("10");
+		movieController.getRatingsByYear(ctx);
+		try {
+			verify(movieDAO).getMoviesRatingsByYearLimit(1994, 10, false);
+		} catch (SQLException e) {
+			//TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+	}
+	
+	@Test
+	void testGetMovieRatingsByYearVotes() {
+		when(ctx.pathParam("year")).thenReturn("1994");
+		when(ctx.queryParam("votes")).thenReturn("100");
+		movieController.getRatingsByYear(ctx);
+		try {
+			verify(movieDAO).getMoviesRatingsByYear(1994, true);
+		} catch (SQLException e) {
+			//TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+	}
+	@Test
+	void testThrows500ExceptionWhenPeopleGetByIdDatabaseError() throws SQLException {
+		when(ctx.pathParam("id")).thenReturn("2");
+		when(personDAO.getPeopleByMovieId(2)).thenThrow(new SQLException());
+		movieController.getPeopleByMovieId(ctx);
+		verify(ctx).status(500);
+		
+	}
+	
+	@Test
+	void testThrows404ExceptionMovieNotFoundWhenPeopleByMovieIdCalled() throws SQLException {
+		when(ctx.pathParam("id")).thenReturn("2");
+		when(personDAO.getPeopleByMovieId(2)).thenReturn(null);
+		movieController.getPeopleByMovieId(ctx);
+		verify(ctx).status(404);
+		
+	}
+	@Test
+	void testThrows500ExceptionWhenGetRatingsByYearDatabaseError() throws SQLException {
+		when(ctx.pathParam("year")).thenReturn("2000");
+		when(movieDAO.getMoviesRatingsByYear(2000, false)).thenThrow(new SQLException());
+		movieController.getRatingsByYear(ctx);
+		verify(ctx).status(500);
+		
+	}
+	@Test
+	void testThrows404ExceptionMovieNotFoundWhenGetRatingsByYearCalled() throws SQLException {
+		when(ctx.pathParam("year")).thenReturn("2000");
+		when(movieDAO.getMoviesRatingsByYear(2000, false)).thenReturn(null);
+		movieController.getRatingsByYear(ctx);
+		verify(ctx).status(404);
+		
+	}
 }
