@@ -42,45 +42,51 @@ Benjamin's job requires him to frequently travel, attend meeting and has a busy 
 
 ### User Story 1
 
-** [add user story title ]**
+** [User registration and sign up]**
 
-[add user story description ]
+[As a new User, I want to register my account and login in so that I can start using the app to browse my favourite movies and recommendations.]
 
 ### User Story 2
 
-** [add user story title ]**
+** [Browse New Trending films]**
 
-[add user story description ]
+[As a logged in user, I want to browse through the app to find the new released trending films so I can enlist it to my watchlist to watch then later.]
 
 ### User Story 3
 
-** [add user story title ]**
+** [Search for movies]**
 
-[add user story description ]
+[As a logged in user, I want to search for films based on the genre and actors so that I can find the movies I want to watch. ]
 
 ### User Story 4
 
-** [add user story title ]**
+** [Filter movies based on ratings ]**
 
-[add user story description ]
+[As a logged in user, I want to filter films based on their ratings and votes, so that I can find the best and fan favourite movies]
 
 ### User Story 5
 
-** [add user story title ]**
+** [Search movies based on Actors]**
 
-[add user story description ]
+[As a logged in user, I want to search movies based on my favourite actors, so that I can save time to search for movies independently]
 
 ### User Story 6
 
-** [add user story title ]**
+** [Rate and Review Movies]**
 
-[add user story description ]
+[ As a logged in user, I want to rate and review movies so that I can share my opinions and see what others think]
 
 ## 2 Critical Analysis and Reflection
 
 ### 2.1 Reflection
 
-[Insert a brief reflection succinctly covering what went well in this project and what could be improved.]
+[In this project, there were several areas that were successfully addressed, though there are still areas that could  have been improved further. I began by implementing all the 'must-have' requirements, which covered the basic functionality of the application. From there, I started to add additional features to meet the 'should-have' and 'could-have' requirements, utilising the MVC architecture pattern to structure the data more effectively. This included using models, Data Access Objects (DAOs), and controllers to manipulate and organise the data through new methods and fields.
+
+I created models for people and movies to handle separate table data, using Lists to store the data. I also implemented a movie rating model to store information about a movie's rating and votes. To avoid ambiguity with multiple database connections, I made use of the Singleton pattern for the database instance.
+
+I ensured that the routes in the App.config matched the expected structure outlined in the requirements, making sure that changes were only made to the controllers and DAOs. I added more advanced methods to meet the 'could-have' and 'should-have' requirements.I also paid close attention to security apsect by carefully coding the DAOs to prevent SQL injection and promoting encapsulation. Error handling was also implemented with extensive testing to verify the validity of the application along with working functionality.
+
+However, there were areas where the project could have been more efficient. For instance, I had to create and pass additional DAO objects across different controller classes, which led to amendments in test classes and the App.config to introduce new methods. Additionally, I could have handled incorrect inputs more concisely by throwing appropriate exceptions. I could have created additional methods to make the code more cleaner and readable. I also should to worked on dealing with necessary messages for incorrect API routes more precisely.]
 
 ### 2.2 Professional Aspects
 
