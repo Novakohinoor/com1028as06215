@@ -1,12 +1,6 @@
 # COM1008 - Software Engineering
 
 
-[Lines in square brackets are placeholders or instructions; you should replace them with the appropriate information. Please ensure no placeholder text is left in the final version (including this line, and the Lines below).]
-
-[As this is a markdown file, you should edit it in a IDE or text editor that supports markdown - don't use Microsoft Word or other word processors. For more information on markdown, see: https://www.markdownguide.org/]
-
-[** Before you submit, preview the rendered version of the file to ensure it is formatted correctly. Gitlab will render the markdown file as HTML, so please check the output is correct. Also, you can use an IDE or text editor that supports markdown to preview the file (e.g., VSCode). ** ] 
-
 # Assignment 1 - Report
 
 **Student Name: [Adit Sharma]**
@@ -90,8 +84,34 @@ However, there were areas where the project could have been more efficient. For 
 
 ### 2.2 Professional Aspects
 
-[Insert information about professional aspects of software engineering related to the project.]
+[Code Maintainability:
+The project was developed using the MVC (Model-View-Controller) architecture, promoting modularity. DAO classes handled database operations, controller classes managed communication between components, and the singleton pattern prevented multiple database connections. Consistent naming conventions, clear method responsibilities, and meaningful comments supported maintainability, readability, consistency and professionalism.
+
+System Architecture:
+A layered architecture was adopted with a clear division between models, DAOs, controllers, configuration, and the database. This approach improved clarity, simplified debugging, and made future development and testing more manageable.
+
+Legal and Ethical Considerations:
+Proper input validation and use of parameterised queries helped protect against SQL injection. The design respected principles aligned with the Data Protection Act 2018, especially in handling and limiting data exposure. Ethical considerations were acknowledged, such as safeguarding user data and providing appropriate data for requests.
+
+Sustainability:
+The system was designed to be extensible and efficient. Reusable components like DAOs and flexible data models make it easier to scale or integrate new features. Redundancy was minimised through efficient data handling, contributing to long-term sustainability.
+
+]
 
 ## 3. References
 
-[use a know referencing style, for example APA, Harvard, etc.]
+[Sommerville, I. (2016). Software engineering. 10th ed. Pearson, chapter 3.
+
+ user: nr.iras.sk, (2012). "Sort a Java collection object based on one field in it". <https://stackoverflow.com/questions/12542185/sort-a-java-collection-object-based-on-one-field-in-it>.
+ 
+user: Random, (2016), "MOCKITO: What is it and how is it different from Junit".
+<https://stackoverflow.com/questions/38747779/mockito-what-is-it-and-how-is-it-different-from-junit>.
+
+W3schools, (1998). Java Tutorial, Java Inheritance <https://www.w3schools.com/java/java_inheritance.asp>
+
+Corndel(for Javalin). (2024). Query Params <https://tech-docs.corndel.com/javalin/query-params.html>
+
+ Appleton, J. (2025) Lab-5 and lab-6 support videos. <https://surreylearn.surrey.ac.uk/d2l/le/lessons/267649/topics/3270270> and <https://surreylearn.surrey.ac.uk/d2l/le/lessons/267649/topics/3273067>
+ 
+ Appleton, J (2025). Systems Modelling. <https://surreylearn.surrey.ac.uk/d2l/le/lessons/267649/topics/3226325>
+]
