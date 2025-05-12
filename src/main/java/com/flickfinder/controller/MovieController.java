@@ -102,7 +102,7 @@ public class MovieController {
 		//PersonDAO personDAO = new PersonDAO();
 		try {
 			List <Person> person = personDAO.getPeopleByMovieId(id);
-			if (person == null) {
+			if (person == null || person.isEmpty()) {
 				ctx.status(404);
 				ctx.result("stars not found");
 				return;
@@ -124,7 +124,7 @@ public class MovieController {
 			if(limit != null) {
 				int intlimit = Integer.parseInt(limit);
 			 movies = movieDAO.getMoviesRatingsByYearLimit(year,intlimit,false);
-			if (movies == null) {
+			if (movies == null || movies.isEmpty()) {
 				ctx.status(404);
 				ctx.result("Movie not found");
 				return;
@@ -133,14 +133,14 @@ public class MovieController {
 			else {
 				if (vote != null) {
 				movies = movieDAO.getMoviesRatingsByYear(year,true);
-				if (movies == null) {
+				if (movies == null || movies.isEmpty()) {
 					ctx.status(404);
 					ctx.result("Movie not found");
 					return;
 				}
 				}else {
 					movies = movieDAO.getMoviesRatingsByYear(year,false);
-					if (movies == null) {
+					if (movies == null || movies.isEmpty()) {
 						ctx.status(404);
 						ctx.result("Movie not found");
 						return;

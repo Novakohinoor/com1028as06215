@@ -64,7 +64,7 @@ public class PersonController {
 		int id = Integer.parseInt(ctx.pathParam("id"));
 		try {
 			List <Movie> movie = movieDAO.getMoviesStarringPerson(id);
-			if (movie == null) {
+			if (movie == null || movie.isEmpty()) {
 				ctx.status(404);
 				ctx.result("movie not found");
 				return;
