@@ -11,7 +11,7 @@ public class Main {
     /**
      * The port that the server should run on.
      */
-    static int port = 8000;
+    static int port = 9000; //changed port because port 8000 has issues
 
     /**
      * Set up a Javalin server and the database.
